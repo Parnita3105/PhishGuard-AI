@@ -1,0 +1,29 @@
+
+flowchart TD
+    A["User submits suspicious email"] --> B["main.py - CLI"]
+    B --> C["LangGraph Workflow"]
+    C --> D["Planning Node"]
+    D --> E["Gemini AI"]
+    E --> F["Agent Node"]
+    F --> G{"Tool selection"}
+    
+    G --> H["analyze_email"]
+    G --> I["dns_lookup"]
+    G --> J["web_search"]
+    
+    H --> K["Tool Results"]
+    I --> K
+    J --> L{"Search successful?"}
+    
+    L -->|Yes| K
+    L -->|No| M["Tool Error Returned"]
+    M --> E
+    E --> N["Alternative Tool Selection"]
+    N --> I
+    
+    K --> E
+    E --> O["Report Generation Node"]
+    O --> P["Markdown Investigation Report"]
+    O --> Q["Execution Transcript"]
+    P --> R["logs/"]
+    Q --> R

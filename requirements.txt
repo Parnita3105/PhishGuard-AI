@@ -1,0 +1,10 @@
+
+langgraph
+langchain
+langchain-google-genai
+python-dotenv
+requests
+beautifulsoup4
+dnspython
+ddgs
+pydantic
